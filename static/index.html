@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Documentation Chatbot</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+width:600px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+width:80%;
+padding:10px;
+font-size:16px;
+}
+
+button{
+padding:10px 20px;
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#answer{
+margin-top:20px;
+white-space:pre-wrap;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI Documentation Chatbot</h2>
+
+<input id="question" placeholder="Ask your question">
+
+<button onclick="ask()">Ask</button>
+
+<div id="answer"></div>
+
+</div>
+
+<script>
+
+async function ask(){
+
+let question = document.getElementById("question").value
+
+let response = await fetch(`/ask?question=${question}`)
+
+let data = await response.json()
+
+document.getElementById("answer").innerHTML =
+"<b>Answer:</b><br>"+data.answer
+
+}
+
+</script>
+
+</body>
+</html>
